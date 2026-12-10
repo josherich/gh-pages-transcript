@@ -52,6 +52,29 @@ npm ci
 npm run dev
 ```
 
+### Add a transcript manually
+
+Create a branch from `main` and add a Markdown file directly under `site/transcripts/`. Name it `YYYY-MM-DD-episode-title.md` using the episode's release date. For example, save this as `site/transcripts/2026-12-09-a-conversation-about-databases.md`.
+
+```markdown
+---
+title: "A Conversation About Databases"
+date: "2026-12-09"
+slug: 2026-12-09-a-conversation-about-databases
+categories: [podcast, example-show]
+---
+
+[Listen to the episode](https://example.com/episodes/databases)
+
+**Host:** Welcome to the show.
+
+**Guest:** Thanks for having me.
+```
+
+Replace the example title, date, source link, and transcript. Use the same show identifier as existing posts in the series, or use `categories: [podcast]` to leave the show unspecified. Set `slug` to the filename without `.md` to keep the date in the URL and distinguish episodes with the same title. The example appears at `/podcast/example-show/2026-12-09-a-conversation-about-databases`.
+
+Preview the post with the local server above, then commit the file and open a pull request into `main`. Wait for the build check to pass before merging. GitHub Actions publishes the post after the merge.
+
 ## Paths
 
 | Purpose | Default | Override |
